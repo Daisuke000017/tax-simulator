@@ -56,52 +56,52 @@ const getBasicDeduction = (income, table) => table.find((t) => income >= t.min &
 const MoneyInput = ({ label, sublabel, value, onChange, placeholder, icon }) => (
   <div style={{ marginBottom: 4 }}>
     <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
-      <span style={{ fontSize: 14, fontWeight: 600, color: "#c0d8e8", display: "flex", alignItems: "center" }}>
+      <span style={{ fontSize: 15, fontWeight: 600, color: "#c0d8e8", display: "flex", alignItems: "center" }}>
         {icon && <span style={{ marginRight: 6, display: "inline-flex" }}>{icon}</span>}{label}
       </span>
-      {sublabel && <span style={{ fontSize: 11, color: "#4a7a94" }}>{sublabel}</span>}
+      {sublabel && <span style={{ fontSize: 12, color: "#4a7a94" }}>{sublabel}</span>}
     </div>
     <div style={{ position: "relative" }}>
       <input type="text" inputMode="numeric" placeholder={placeholder || "0"} value={value}
         onChange={(e) => onChange(e.target.value)}
-        style={{ width: "100%", boxSizing: "border-box", padding: "12px 50px 12px 16px", fontSize: 20,
+        style={{ width: "100%", boxSizing: "border-box", padding: "12px 50px 12px 16px", fontSize: 22,
           fontFamily: "'DM Mono', monospace", fontWeight: 500, background: "rgba(0,0,0,0.3)",
           border: "1px solid rgba(56,189,248,0.2)", borderRadius: 10, color: "#e0f2fe", outline: "none" }}
         onFocus={(e) => (e.target.style.borderColor = "rgba(56,189,248,0.5)")}
         onBlur={(e) => (e.target.style.borderColor = "rgba(56,189,248,0.2)")} />
-      <span style={{ position: "absolute", right: 16, top: "50%", transform: "translateY(-50%)", color: "#4a7a94", fontSize: 15, fontWeight: 600 }}>円</span>
+      <span style={{ position: "absolute", right: 16, top: "50%", transform: "translateY(-50%)", color: "#4a7a94", fontSize: 16, fontWeight: 600 }}>円</span>
     </div>
   </div>
 );
 
 const DeductionRow = ({ item, onAmountChange, onRemove, autoValue }) => (
   <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
-    <span style={{ flex: "0 0 auto", minWidth: 80, fontSize: 13, color: "#7da0b8", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{item.label}</span>
+    <span style={{ flex: "0 0 auto", minWidth: 80, fontSize: 14, color: "#7da0b8", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{item.label}</span>
     <div style={{ flex: 1, position: "relative" }}>
       {autoValue !== undefined ? (
-        <div style={{ width: "100%", boxSizing: "border-box", padding: "8px 40px 8px 12px", fontSize: 16,
+        <div style={{ width: "100%", boxSizing: "border-box", padding: "8px 40px 8px 12px", fontSize: 18,
           fontFamily: "'DM Mono', monospace", fontWeight: 500, background: "rgba(56,189,248,0.06)",
           border: "1px solid rgba(56,189,248,0.2)", borderRadius: 8, color: "#38bdf8" }}>
           {autoValue.toLocaleString()}
-          <span style={{ position: "absolute", right: 12, top: "50%", transform: "translateY(-50%)", color: "#4a7a94", fontSize: 12 }}>円</span>
+          <span style={{ position: "absolute", right: 12, top: "50%", transform: "translateY(-50%)", color: "#4a7a94", fontSize: 13 }}>円</span>
         </div>
       ) : (
         <>
           <input type="text" inputMode="numeric" placeholder="0" value={item.value}
             onChange={(e) => onAmountChange(e.target.value)}
-            style={{ width: "100%", boxSizing: "border-box", padding: "8px 40px 8px 12px", fontSize: 16,
+            style={{ width: "100%", boxSizing: "border-box", padding: "8px 40px 8px 12px", fontSize: 18,
               fontFamily: "'DM Mono', monospace", fontWeight: 500, background: "rgba(0,0,0,0.25)",
               border: "1px solid rgba(56,189,248,0.15)", borderRadius: 8, color: "#e0f2fe", outline: "none" }}
             onFocus={(e) => (e.target.style.borderColor = "rgba(56,189,248,0.4)")}
             onBlur={(e) => (e.target.style.borderColor = "rgba(56,189,248,0.15)")} />
-          <span style={{ position: "absolute", right: 12, top: "50%", transform: "translateY(-50%)", color: "#4a7a94", fontSize: 12 }}>円</span>
+          <span style={{ position: "absolute", right: 12, top: "50%", transform: "translateY(-50%)", color: "#4a7a94", fontSize: 13 }}>円</span>
         </>
       )}
     </div>
     {onRemove && (
       <button onClick={onRemove} style={{ flex: "0 0 28px", height: 28, borderRadius: 6,
         border: "1px solid rgba(239,68,68,0.3)", background: "rgba(239,68,68,0.08)",
-        color: "#ef4444", fontSize: 14, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>×</button>
+        color: "#ef4444", fontSize: 15, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>×</button>
     )}
   </div>
 );
@@ -115,10 +115,10 @@ const StepHeader = ({ step, title, subtitle }) => (
   <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16 }}>
     <div style={{ width: 26, height: 26, borderRadius: 8, background: "rgba(56,189,248,0.15)",
       border: "1px solid rgba(56,189,248,0.3)", display: "flex", alignItems: "center", justifyContent: "center",
-      fontSize: 13, fontWeight: 700, color: "#38bdf8" }}>{step}</div>
+      fontSize: 14, fontWeight: 700, color: "#38bdf8" }}>{step}</div>
     <div>
-      <div style={{ fontSize: 15, fontWeight: 700, color: "#c0d8e8" }}>{title}</div>
-      {subtitle && <div style={{ fontSize: 11, color: "#4a7a94", marginTop: 1 }}>{subtitle}</div>}
+      <div style={{ fontSize: 16, fontWeight: 700, color: "#c0d8e8" }}>{title}</div>
+      {subtitle && <div style={{ fontSize: 12, color: "#4a7a94", marginTop: 1 }}>{subtitle}</div>}
     </div>
   </div>
 );
@@ -129,8 +129,8 @@ const ResultRow = ({ label, value, highlight, sub }) => (
     background: highlight ? "rgba(56,189,248,0.08)" : "transparent",
     borderTop: highlight ? "1px solid rgba(56,189,248,0.15)" : "none",
     borderBottom: highlight ? "1px solid rgba(56,189,248,0.15)" : "none" }}>
-    <span style={{ fontSize: 13, color: "#7da0b8" }}>{label}
-      {sub && <span style={{ fontSize: 10, color: "#4a6a7e", marginLeft: 4 }}>{sub}</span>}
+    <span style={{ fontSize: 14, color: "#7da0b8" }}>{label}
+      {sub && <span style={{ fontSize: 11, color: "#4a6a7e", marginLeft: 4 }}>{sub}</span>}
     </span>
     <span style={{ fontFamily: "'DM Mono', monospace", fontSize: highlight ? 16 : 14,
       fontWeight: highlight ? 600 : 400, color: highlight ? "#38bdf8" : "#c0d8e8" }}>{value}</span>
@@ -139,19 +139,19 @@ const ResultRow = ({ label, value, highlight, sub }) => (
 
 const NumberStepper = ({ label, value, onChange, min = 0, max = 10 }) => (
   <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-    <span style={{ fontSize: 13, color: "#7da0b8", minWidth: 100, flex: "0 0 auto" }}>{label}</span>
+    <span style={{ fontSize: 14, color: "#7da0b8", minWidth: 100, flex: "0 0 auto" }}>{label}</span>
     <div style={{ display: "flex", alignItems: "center", gap: 0 }}>
       <button onClick={() => onChange(Math.max(min, value - 1))} style={{
         width: 32, height: 32, borderRadius: "8px 0 0 8px", border: "1px solid rgba(56,189,248,0.2)",
-        background: "rgba(0,0,0,0.3)", color: "#38bdf8", fontSize: 16, cursor: "pointer" }}>−</button>
+        background: "rgba(0,0,0,0.3)", color: "#38bdf8", fontSize: 18, cursor: "pointer" }}>−</button>
       <div style={{ width: 40, height: 32, display: "flex", alignItems: "center", justifyContent: "center",
         background: "rgba(0,0,0,0.2)", borderTop: "1px solid rgba(56,189,248,0.2)",
         borderBottom: "1px solid rgba(56,189,248,0.2)", fontFamily: "'DM Mono', monospace",
-        fontSize: 16, fontWeight: 600, color: "#e0f2fe" }}>{value}</div>
+        fontSize: 18, fontWeight: 600, color: "#e0f2fe" }}>{value}</div>
       <button onClick={() => onChange(Math.min(max, value + 1))} style={{
         width: 32, height: 32, borderRadius: "0 8px 8px 0", border: "1px solid rgba(56,189,248,0.2)",
-        background: "rgba(0,0,0,0.3)", color: "#38bdf8", fontSize: 16, cursor: "pointer" }}>＋</button>
-      <span style={{ fontSize: 12, color: "#4a7a94", marginLeft: 6 }}>人</span>
+        background: "rgba(0,0,0,0.3)", color: "#38bdf8", fontSize: 18, cursor: "pointer" }}>＋</button>
+      <span style={{ fontSize: 13, color: "#4a7a94", marginLeft: 6 }}>人</span>
     </div>
   </div>
 );
@@ -444,11 +444,11 @@ export default function TaxCalculator() {
         <div style={{ textAlign: "center", marginBottom: 28 }}>
           <div style={{ display: "inline-block", padding: "4px 14px", borderRadius: 20,
             background: "rgba(56,189,248,0.12)", border: "1px solid rgba(56,189,248,0.25)",
-            fontSize: 11, fontWeight: 600, color: "#38bdf8", letterSpacing: 1.5, marginBottom: 10 }}>概算シミュレーター</div>
-          <h1 style={{ fontSize: 24, fontWeight: 700, margin: 0,
+            fontSize: 12, fontWeight: 600, color: "#38bdf8", letterSpacing: 1.5, marginBottom: 10 }}>概算シミュレーター</div>
+          <h1 style={{ fontSize: 27, fontWeight: 700, margin: 0,
             background: "linear-gradient(135deg, #e0f2fe, #7dd3fc, #38bdf8)",
             WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>税金かんたん計算</h1>
-          <p style={{ color: "#64879e", fontSize: 12, marginTop: 6 }}>所得税・住民税・事業税・国保の概算額をまとめて計算</p>
+          <p style={{ color: "#64879e", fontSize: 13, marginTop: 6 }}>所得税・住民税・事業税・国保の概算額をまとめて計算</p>
         </div>
 
         {/* Year toggle */}
@@ -457,8 +457,8 @@ export default function TaxCalculator() {
             <button key={o.key} onClick={() => setTaxYear(o.key)} style={{
               flex: 1, padding: "10px 8px", borderRadius: 8, border: "none",
               background: taxYear === o.key ? "rgba(56,189,248,0.15)" : "transparent",
-              color: taxYear === o.key ? "#7dd3fc" : "#4a7a94", cursor: "pointer", fontSize: 12, fontWeight: 600, lineHeight: 1.4 }}>
-              {o.label}<br /><span style={{ fontSize: 10, fontWeight: 400, opacity: 0.7 }}>{o.sub}</span>
+              color: taxYear === o.key ? "#7dd3fc" : "#4a7a94", cursor: "pointer", fontSize: 13, fontWeight: 600, lineHeight: 1.4 }}>
+              {o.label}<br /><span style={{ fontSize: 11, fontWeight: 400, opacity: 0.7 }}>{o.sub}</span>
             </button>
           ))}
         </div>
@@ -474,7 +474,7 @@ export default function TaxCalculator() {
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 8 }}>
                 {[300, 500, 700, 1000, 1500, 2000].map((v) => (
                   <button key={v} onClick={() => setRevenue(String(v * 10000))} style={{
-                    padding: "5px 12px", fontSize: 11, fontWeight: 600, borderRadius: 7,
+                    padding: "5px 12px", fontSize: 12, fontWeight: 600, borderRadius: 7,
                     border: "1px solid rgba(56,189,248,0.2)",
                     background: revenueNum === v * 10000 ? "rgba(56,189,248,0.2)" : "rgba(255,255,255,0.03)",
                     color: revenueNum === v * 10000 ? "#7dd3fc" : "#5a8ea8", cursor: "pointer" }}>{v}万</button>
@@ -491,7 +491,7 @@ export default function TaxCalculator() {
                 <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 8 }}>
                   {[200, 300, 400, 500, 600, 800].map((v) => (
                     <button key={v} onClick={() => setSalaryRevenue(String(v * 10000))} style={{
-                      padding: "5px 12px", fontSize: 11, fontWeight: 600, borderRadius: 7,
+                      padding: "5px 12px", fontSize: 12, fontWeight: 600, borderRadius: 7,
                       border: "1px solid rgba(56,189,248,0.2)",
                       background: salaryRevenueNum === v * 10000 ? "rgba(56,189,248,0.2)" : "rgba(255,255,255,0.03)",
                       color: salaryRevenueNum === v * 10000 ? "#7dd3fc" : "#5a8ea8", cursor: "pointer" }}>{v}万</button>
@@ -499,11 +499,11 @@ export default function TaxCalculator() {
                 </div>
                 <div style={{ marginTop: 8, padding: "8px 12px", borderRadius: 8,
                   background: "rgba(56,189,248,0.06)", border: "1px solid rgba(56,189,248,0.1)" }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, marginBottom: 4 }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, marginBottom: 4 }}>
                     <span style={{ color: "#7da0b8" }}>給与所得控除</span>
                     <span style={{ fontFamily: "'DM Mono', monospace", color: "#fbbf24" }}>− {fmt(salaryDeduction)}</span>
                   </div>
-                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, fontWeight: 600 }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: 14, fontWeight: 600 }}>
                     <span style={{ color: "#a0c4d8" }}>給与所得</span>
                     <span style={{ fontFamily: "'DM Mono', monospace", color: "#38bdf8" }}>{fmt(salaryIncome)}</span>
                   </div>
@@ -518,10 +518,10 @@ export default function TaxCalculator() {
               background: "linear-gradient(135deg, rgba(56,189,248,0.08), rgba(56,189,248,0.04))",
               border: "1px solid rgba(56,189,248,0.15)" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <span style={{ fontSize: 13, fontWeight: 600, color: "#a0c4d8" }}>合計所得金額</span>
+                <span style={{ fontSize: 14, fontWeight: 600, color: "#a0c4d8" }}>合計所得金額</span>
                 <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 18, fontWeight: 600, color: "#38bdf8" }}>{fmt(effectiveIncome)}</span>
               </div>
-              <div style={{ fontSize: 10, color: "#4a7a94", marginTop: 4 }}>
+              <div style={{ fontSize: 11, color: "#4a7a94", marginTop: 4 }}>
                 事業所得 {fmt(revenueNum)} ＋ 給与所得 {fmt(salaryIncome)}
               </div>
             </div>
@@ -535,7 +535,7 @@ export default function TaxCalculator() {
           {effectiveIncome > 0 && (
             <div style={{ marginBottom: 12, marginTop: -4, marginLeft: 0, paddingLeft: 8, padding: "4px 10px",
               borderRadius: 6, background: "rgba(52,211,153,0.08)", border: "1px solid rgba(52,211,153,0.15)",
-              fontSize: 11, color: "#34d399", display: "inline-block" }}>
+              fontSize: 12, color: "#34d399", display: "inline-block" }}>
               {basicDeductionInfo.label}
               {taxYear === "r7r8" && basicDeductionInfo.amount > 580_000 && (
                 <span style={{ color: "#5a8ea8", marginLeft: 6 }}>（特例加算 +{((basicDeductionInfo.amount - 580_000) / 10_000).toFixed(0)}万円）</span>
@@ -545,7 +545,7 @@ export default function TaxCalculator() {
 
           {/* 配偶者控除 */}
           <div style={{ marginBottom: 10 }}>
-            <div style={{ fontSize: 13, color: "#7da0b8", marginBottom: 6 }}>配偶者控除</div>
+            <div style={{ fontSize: 14, color: "#7da0b8", marginBottom: 6 }}>配偶者控除</div>
             <div style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
               {[
                 { key: "none", label: "なし" },
@@ -553,7 +553,7 @@ export default function TaxCalculator() {
                 { key: "elderly", label: "老人（48万円）" },
               ].map((opt) => (
                 <button key={opt.key} onClick={() => setSpouseDeduction(opt.key)} style={{
-                  flex: 1, minWidth: 80, padding: "7px 4px", fontSize: 11, fontWeight: 600, borderRadius: 7,
+                  flex: 1, minWidth: 80, padding: "7px 4px", fontSize: 12, fontWeight: 600, borderRadius: 7,
                   border: `1px solid ${spouseDeduction === opt.key ? "rgba(56,189,248,0.4)" : "rgba(56,189,248,0.15)"}`,
                   background: spouseDeduction === opt.key ? "rgba(56,189,248,0.15)" : "rgba(0,0,0,0.2)",
                   color: spouseDeduction === opt.key ? "#7dd3fc" : "#5a8ea8",
@@ -567,7 +567,7 @@ export default function TaxCalculator() {
 
           {/* 青色申告特別控除 */}
           <div style={{ marginBottom: 10 }}>
-            <div style={{ fontSize: 13, color: "#7da0b8", marginBottom: 6 }}>申告区分</div>
+            <div style={{ fontSize: 14, color: "#7da0b8", marginBottom: 6 }}>申告区分</div>
             <div style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
               {[
                 { key: "none", label: "白色 / なし" },
@@ -576,7 +576,7 @@ export default function TaxCalculator() {
                 { key: "simple10", label: "青色（簡易）10万" },
               ].map((opt) => (
                 <button key={opt.key} onClick={() => setBlueReturn(opt.key)} style={{
-                  flex: "1 1 auto", minWidth: 70, padding: "7px 6px", fontSize: 11, fontWeight: 600, borderRadius: 7,
+                  flex: "1 1 auto", minWidth: 70, padding: "7px 6px", fontSize: 12, fontWeight: 600, borderRadius: 7,
                   border: `1px solid ${blueReturn === opt.key ? "rgba(56,189,248,0.4)" : "rgba(56,189,248,0.15)"}`,
                   background: blueReturn === opt.key ? "rgba(56,189,248,0.15)" : "rgba(0,0,0,0.2)",
                   color: blueReturn === opt.key ? "#7dd3fc" : "#5a8ea8",
@@ -591,8 +591,8 @@ export default function TaxCalculator() {
           {/* 扶養控除 */}
           <div style={{ marginBottom: 10 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
-              <span style={{ flex: "0 0 auto", minWidth: 80, fontSize: 13, color: "#7da0b8" }}>扶養控除</span>
-              <span style={{ fontSize: 10, color: "#4a7a94" }}>16歳未満は対象外（児童手当）</span>
+              <span style={{ flex: "0 0 auto", minWidth: 80, fontSize: 14, color: "#7da0b8" }}>扶養控除</span>
+              <span style={{ fontSize: 11, color: "#4a7a94" }}>16歳未満は対象外（児童手当）</span>
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 6, marginLeft: 0, paddingLeft: 8 }}>
               {[
@@ -603,19 +603,19 @@ export default function TaxCalculator() {
                 { label: "70歳以上 別居（48万）", val: dep70other, set: setDep70other },
               ].map((d) => (
                 <div key={d.label} style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                  <span style={{ fontSize: 11, color: "#5a8ea8", minWidth: 110, flex: "0 0 auto" }}>{d.label}</span>
+                  <span style={{ fontSize: 12, color: "#5a8ea8", minWidth: 110, flex: "0 0 auto" }}>{d.label}</span>
                   <div style={{ display: "flex", alignItems: "center" }}>
                     <button onClick={() => d.set(Math.max(0, d.val - 1))} style={{
                       width: 28, height: 26, borderRadius: "6px 0 0 6px", border: "1px solid rgba(56,189,248,0.2)",
-                      background: "rgba(0,0,0,0.3)", color: "#38bdf8", fontSize: 14, cursor: "pointer" }}>−</button>
+                      background: "rgba(0,0,0,0.3)", color: "#38bdf8", fontSize: 15, cursor: "pointer" }}>−</button>
                     <div style={{ width: 32, height: 26, display: "flex", alignItems: "center", justifyContent: "center",
                       background: "rgba(0,0,0,0.2)", borderTop: "1px solid rgba(56,189,248,0.2)",
                       borderBottom: "1px solid rgba(56,189,248,0.2)", fontFamily: "'DM Mono', monospace",
-                      fontSize: 14, fontWeight: 600, color: "#e0f2fe" }}>{d.val}</div>
+                      fontSize: 15, fontWeight: 600, color: "#e0f2fe" }}>{d.val}</div>
                     <button onClick={() => d.set(Math.min(10, d.val + 1))} style={{
                       width: 28, height: 26, borderRadius: "0 6px 6px 0", border: "1px solid rgba(56,189,248,0.2)",
-                      background: "rgba(0,0,0,0.3)", color: "#38bdf8", fontSize: 14, cursor: "pointer" }}>＋</button>
-                    <span style={{ fontSize: 11, color: "#4a7a94", marginLeft: 4 }}>人</span>
+                      background: "rgba(0,0,0,0.3)", color: "#38bdf8", fontSize: 15, cursor: "pointer" }}>＋</button>
+                    <span style={{ fontSize: 12, color: "#4a7a94", marginLeft: 4 }}>人</span>
                   </div>
                 </div>
               ))}
@@ -628,24 +628,24 @@ export default function TaxCalculator() {
           {/* 国民年金 */}
           <div style={{ marginBottom: 8 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
-              <span style={{ flex: "0 0 auto", minWidth: 80, fontSize: 13, color: "#7da0b8" }}>国民年金</span>
-              <span style={{ fontSize: 10, color: "#4a7a94" }}>自分＋保険料を払っている家族分（20歳以上が対象）</span>
+              <span style={{ flex: "0 0 auto", minWidth: 80, fontSize: 14, color: "#7da0b8" }}>国民年金</span>
+              <span style={{ fontSize: 11, color: "#4a7a94" }}>自分＋保険料を払っている家族分（20歳以上が対象）</span>
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: 8, paddingLeft: 8, flexWrap: "wrap" }}>
               <div style={{ display: "flex", alignItems: "center" }}>
                 <button onClick={() => setNenkinMembers(Math.max(0, nenkinMembers - 1))} style={{
                   width: 28, height: 26, borderRadius: "6px 0 0 6px", border: "1px solid rgba(56,189,248,0.2)",
-                  background: "rgba(0,0,0,0.3)", color: "#38bdf8", fontSize: 14, cursor: "pointer" }}>−</button>
+                  background: "rgba(0,0,0,0.3)", color: "#38bdf8", fontSize: 15, cursor: "pointer" }}>−</button>
                 <div style={{ width: 32, height: 26, display: "flex", alignItems: "center", justifyContent: "center",
                   background: "rgba(0,0,0,0.2)", borderTop: "1px solid rgba(56,189,248,0.2)",
                   borderBottom: "1px solid rgba(56,189,248,0.2)", fontFamily: "'DM Mono', monospace",
-                  fontSize: 14, fontWeight: 600, color: "#e0f2fe" }}>{nenkinMembers}</div>
+                  fontSize: 15, fontWeight: 600, color: "#e0f2fe" }}>{nenkinMembers}</div>
                 <button onClick={() => setNenkinMembers(Math.min(5, nenkinMembers + 1))} style={{
                   width: 28, height: 26, borderRadius: "0 6px 6px 0", border: "1px solid rgba(56,189,248,0.2)",
-                  background: "rgba(0,0,0,0.3)", color: "#38bdf8", fontSize: 14, cursor: "pointer" }}>＋</button>
-                <span style={{ fontSize: 11, color: "#4a7a94", marginLeft: 4 }}>人分</span>
+                  background: "rgba(0,0,0,0.3)", color: "#38bdf8", fontSize: 15, cursor: "pointer" }}>＋</button>
+                <span style={{ fontSize: 12, color: "#4a7a94", marginLeft: 4 }}>人分</span>
               </div>
-              <span style={{ fontSize: 10, color: "#4a7a94" }}>（R7年度: 月17,510円 × 12ヶ月）</span>
+              <span style={{ fontSize: 11, color: "#4a7a94" }}>（R7年度: 月17,510円 × 12ヶ月）</span>
             </div>
           </div>
           {nenkinAmount > 0 && (
@@ -655,8 +655,8 @@ export default function TaxCalculator() {
           {/* 生命保険料控除 */}
           <div style={{ marginBottom: 8 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
-              <span style={{ flex: "0 0 auto", minWidth: 80, fontSize: 13, color: "#7da0b8" }}>生命保険料控除</span>
-              <span style={{ fontSize: 10, color: "#4a7a94" }}>年間の支払保険料を入力（各上限4万円、合計上限12万円）</span>
+              <span style={{ flex: "0 0 auto", minWidth: 80, fontSize: 14, color: "#7da0b8" }}>生命保険料控除</span>
+              <span style={{ fontSize: 11, color: "#4a7a94" }}>年間の支払保険料を入力（各上限4万円、合計上限12万円）</span>
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 6, marginLeft: 0, paddingLeft: 8 }}>
               {[
@@ -665,19 +665,19 @@ export default function TaxCalculator() {
                 { label: "個人年金保険", val: lifeInsPension, set: setLifeInsPension, credit: calcLifeInsCredit(lifeInsPensionNum) },
               ].map((d) => (
                 <div key={d.label} style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                  <span style={{ fontSize: 11, color: "#5a8ea8", minWidth: 90 }}>{d.label}</span>
+                  <span style={{ fontSize: 12, color: "#5a8ea8", minWidth: 90 }}>{d.label}</span>
                   <div style={{ flex: 1, position: "relative" }}>
                     <input type="text" inputMode="numeric" placeholder="0" value={d.val}
                       onChange={(e) => d.set(e.target.value)}
-                      style={{ width: "100%", boxSizing: "border-box", padding: "6px 36px 6px 10px", fontSize: 13,
+                      style={{ width: "100%", boxSizing: "border-box", padding: "6px 36px 6px 10px", fontSize: 14,
                         fontFamily: "'DM Mono', monospace", background: "rgba(0,0,0,0.25)",
                         border: "1px solid rgba(56,189,248,0.15)", borderRadius: 6, color: "#e0f2fe", outline: "none" }}
                       onFocus={(e) => (e.target.style.borderColor = "rgba(56,189,248,0.4)")}
                       onBlur={(e) => (e.target.style.borderColor = "rgba(56,189,248,0.15)")} />
-                    <span style={{ position: "absolute", right: 10, top: "50%", transform: "translateY(-50%)", color: "#4a7a94", fontSize: 10 }}>円</span>
+                    <span style={{ position: "absolute", right: 10, top: "50%", transform: "translateY(-50%)", color: "#4a7a94", fontSize: 11 }}>円</span>
                   </div>
                   {parseYen(d.val) > 0 && (
-                    <span style={{ fontSize: 10, color: "#34d399", whiteSpace: "nowrap" }}>→ {fmt(Math.floor(d.credit))}</span>
+                    <span style={{ fontSize: 11, color: "#34d399", whiteSpace: "nowrap" }}>→ {fmt(Math.floor(d.credit))}</span>
                   )}
                 </div>
               ))}
@@ -689,18 +689,18 @@ export default function TaxCalculator() {
 
           {/* 地震保険料控除 */}
           <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
-            <span style={{ flex: "0 0 auto", minWidth: 80, fontSize: 13, color: "#7da0b8" }}>地震保険料控除</span>
+            <span style={{ flex: "0 0 auto", minWidth: 80, fontSize: 14, color: "#7da0b8" }}>地震保険料控除</span>
             <div style={{ flex: 1, position: "relative" }}>
               <input type="text" inputMode="numeric" placeholder="0" value={earthquakeIns}
                 onChange={(e) => setEarthquakeIns(e.target.value)}
-                style={{ width: "100%", boxSizing: "border-box", padding: "8px 40px 8px 12px", fontSize: 14,
+                style={{ width: "100%", boxSizing: "border-box", padding: "8px 40px 8px 12px", fontSize: 15,
                   fontFamily: "'DM Mono', monospace", background: "rgba(0,0,0,0.25)",
                   border: "1px solid rgba(56,189,248,0.15)", borderRadius: 8, color: "#e0f2fe", outline: "none" }}
                 onFocus={(e) => (e.target.style.borderColor = "rgba(56,189,248,0.4)")}
                 onBlur={(e) => (e.target.style.borderColor = "rgba(56,189,248,0.15)")} />
-              <span style={{ position: "absolute", right: 12, top: "50%", transform: "translateY(-50%)", color: "#4a7a94", fontSize: 12 }}>円</span>
+              <span style={{ position: "absolute", right: 12, top: "50%", transform: "translateY(-50%)", color: "#4a7a94", fontSize: 13 }}>円</span>
             </div>
-            <span style={{ fontSize: 10, color: "#4a7a94", whiteSpace: "nowrap" }}>上限5万円</span>
+            <span style={{ fontSize: 11, color: "#4a7a94", whiteSpace: "nowrap" }}>上限5万円</span>
           </div>
           {earthquakeCredit > 0 && (
             <DeductionRow item={{ label: "地震保険料控除" }} onAmountChange={() => {}} autoValue={earthquakeCredit} />
@@ -711,7 +711,7 @@ export default function TaxCalculator() {
             <div key={item.key}>
               <DeductionRow item={item} onAmountChange={(v) => updateDeduction(i, v)} onRemove={() => removeDeduction(i)} />
               {item.key === "furusato" && furusatoLimit > 0 && (
-                <div style={{ marginTop: -4, marginBottom: 8, marginLeft: 0, paddingLeft: 8, fontSize: 11, color: "#9a6a3a",
+                <div style={{ marginTop: -4, marginBottom: 8, marginLeft: 0, paddingLeft: 8, fontSize: 12, color: "#9a6a3a",
                   display: "flex", alignItems: "center", gap: 4 }}>
                   <Target size={11} style={{ flexShrink: 0 }} />
                   <span>自己負担2,000円の目安上限: <span style={{ fontFamily: "'DM Mono', monospace", fontWeight: 600, color: "#fb923c" }}>{fmt(furusatoLimit)}</span></span>
@@ -721,7 +721,7 @@ export default function TaxCalculator() {
           ))}
           <div style={{ position: "relative", marginTop: 8 }}>
             <button onClick={() => setShowAddMenu(!showAddMenu)} style={{
-              width: "100%", padding: "8px 0", fontSize: 13, fontWeight: 600, borderRadius: 8,
+              width: "100%", padding: "8px 0", fontSize: 14, fontWeight: 600, borderRadius: 8,
               border: "1px dashed rgba(56,189,248,0.25)", background: "rgba(56,189,248,0.04)",
               color: "#38bdf8", cursor: "pointer" }}>＋ 控除項目を追加</button>
             {showAddMenu && (
@@ -730,11 +730,11 @@ export default function TaxCalculator() {
                 boxShadow: "0 8px 32px rgba(0,0,0,0.4)", display: "flex", flexWrap: "wrap", gap: 6 }}>
                 {availableOptions.map((opt) => (
                   <button key={opt} onClick={() => addDeduction(opt)} style={{
-                    padding: "5px 10px", fontSize: 12, borderRadius: 6, border: "1px solid rgba(56,189,248,0.2)",
+                    padding: "5px 10px", fontSize: 13, borderRadius: 6, border: "1px solid rgba(56,189,248,0.2)",
                     background: "rgba(56,189,248,0.08)", color: "#7dd3fc", cursor: "pointer" }}>{opt}</button>
                 ))}
                 <button onClick={() => { const n = prompt("控除名を入力"); if (n) addDeduction(n); }} style={{
-                  padding: "5px 10px", fontSize: 12, borderRadius: 6, border: "1px dashed rgba(255,255,255,0.15)",
+                  padding: "5px 10px", fontSize: 13, borderRadius: 6, border: "1px dashed rgba(255,255,255,0.15)",
                   background: "rgba(255,255,255,0.03)", color: "#5a8ea8", cursor: "pointer" }}>カスタム…</button>
               </div>
             )}
@@ -742,12 +742,12 @@ export default function TaxCalculator() {
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center",
             marginTop: 14, padding: "10px 12px", borderRadius: 8,
             background: "rgba(56,189,248,0.06)", borderTop: "1px solid rgba(56,189,248,0.12)" }}>
-            <span style={{ fontSize: 13, fontWeight: 600, color: "#7da0b8" }}>控除合計（所得税用）</span>
+            <span style={{ fontSize: 14, fontWeight: 600, color: "#7da0b8" }}>控除合計（所得税用）</span>
             <div style={{ textAlign: "right" }}>
-              <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 16, fontWeight: 600, color: "#38bdf8" }}>{fmt(totalDeductions)}</span>
-              <div style={{ fontSize: 10, color: "#4a7a94", marginTop: 1 }}>住民税用: {fmt(430000 + manualDeductionsExFurusato + resSmartDeductions)}（基礎控除43万円）</div>
+              <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 18, fontWeight: 600, color: "#38bdf8" }}>{fmt(totalDeductions)}</span>
+              <div style={{ fontSize: 11, color: "#4a7a94", marginTop: 1 }}>住民税用: {fmt(430000 + manualDeductionsExFurusato + resSmartDeductions)}（基礎控除43万円）</div>
               {furusatoAmount > 0 && (
-                <div style={{ fontSize: 10, color: "#a78bfa", marginTop: 1 }}>ふるさと納税 {fmt(furusatoAmount)} → 寄附金控除 {fmt(furusatoIncomeDeduction)} + 住民税税額控除</div>
+                <div style={{ fontSize: 11, color: "#a78bfa", marginTop: 1 }}>ふるさと納税 {fmt(furusatoAmount)} → 寄附金控除 {fmt(furusatoIncomeDeduction)} + 住民税税額控除</div>
               )}
             </div>
           </div>
@@ -768,7 +768,7 @@ export default function TaxCalculator() {
           </div>
           <div style={{ marginTop: 12 }}>
             <button onClick={() => setShowNhiRates(!showNhiRates)} style={{
-              fontSize: 12, color: "#5a8ea8", background: "none", border: "none", cursor: "pointer", padding: "4px 0" }}>
+              fontSize: 13, color: "#5a8ea8", background: "none", border: "none", cursor: "pointer", padding: "4px 0" }}>
               {showNhiRates ? "▾" : "▸"} 国保料率を調整（自治体ごとに異なります）
             </button>
             {showNhiRates && (
@@ -779,13 +779,13 @@ export default function TaxCalculator() {
                   { group: "介護分", keys: ["care_income_rate", "care_per_person", "care_cap"], labels: ["所得割率(%)", "均等割(円/人)", "上限額(円)"] },
                 ].map(({ group, keys, labels }) => (
                   <div key={group} style={{ marginBottom: 10 }}>
-                    <div style={{ fontSize: 12, fontWeight: 600, color: "#7da0b8", marginBottom: 6 }}>{group}</div>
+                    <div style={{ fontSize: 13, fontWeight: 600, color: "#7da0b8", marginBottom: 6 }}>{group}</div>
                     <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                       {keys.map((k, i) => (
                         <div key={k} style={{ flex: 1, minWidth: 100 }}>
-                          <div style={{ fontSize: 10, color: "#4a7a94", marginBottom: 3 }}>{labels[i]}</div>
+                          <div style={{ fontSize: 11, color: "#4a7a94", marginBottom: 3 }}>{labels[i]}</div>
                           <input type="text" value={nhiRates[k]} onChange={(e) => updateNhiRate(k, e.target.value)}
-                            style={{ width: "100%", boxSizing: "border-box", padding: "6px 8px", fontSize: 13,
+                            style={{ width: "100%", boxSizing: "border-box", padding: "6px 8px", fontSize: 14,
                               fontFamily: "'DM Mono', monospace", background: "rgba(0,0,0,0.3)",
                               border: "1px solid rgba(56,189,248,0.15)", borderRadius: 6, color: "#e0f2fe", outline: "none" }} />
                         </div>
@@ -794,7 +794,7 @@ export default function TaxCalculator() {
                   </div>
                 ))}
                 <button onClick={() => setNhiRates(DEFAULT_NHI_RATES)} style={{
-                  fontSize: 11, color: "#5a8ea8", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)",
+                  fontSize: 12, color: "#5a8ea8", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)",
                   borderRadius: 6, padding: "4px 10px", cursor: "pointer", marginTop: 4 }}>デフォルトに戻す</button>
               </div>
             )}
@@ -806,86 +806,86 @@ export default function TaxCalculator() {
           <>
             {/* Taxable income breakdown */}
             <Card style={{ background: "rgba(56,189,248,0.04)", border: "1px solid rgba(56,189,248,0.15)" }}>
-              <div style={{ fontSize: 14, fontWeight: 700, color: "#a0c4d8", marginBottom: 14, display: "flex", alignItems: "center", gap: 6 }}><Calculator size={16} /> 課税所得額の計算</div>
+              <div style={{ fontSize: 15, fontWeight: 700, color: "#a0c4d8", marginBottom: 14, display: "flex", alignItems: "center", gap: 6 }}><Calculator size={16} /> 課税所得額の計算</div>
               <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                 {hasBusiness && (
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                    <span style={{ fontSize: 13, color: "#7da0b8" }}>事業所得</span>
-                    <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 14, color: "#e0f2fe" }}>{fmt(revenueNum)}</span>
+                    <span style={{ fontSize: 14, color: "#7da0b8" }}>事業所得</span>
+                    <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 15, color: "#e0f2fe" }}>{fmt(revenueNum)}</span>
                   </div>
                 )}
                 {hasSalary && (
                   <>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                      <span style={{ fontSize: 13, color: "#7da0b8" }}>給与収入</span>
-                      <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 14, color: "#8a9ab0" }}>{fmt(salaryRevenueNum)}</span>
+                      <span style={{ fontSize: 14, color: "#7da0b8" }}>給与収入</span>
+                      <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 15, color: "#8a9ab0" }}>{fmt(salaryRevenueNum)}</span>
                     </div>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                      <span style={{ fontSize: 13, color: "#7da0b8" }}>給与所得控除</span>
-                      <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 14, color: "#8a9ab0" }}>− {fmt(salaryDeduction)}</span>
+                      <span style={{ fontSize: 14, color: "#7da0b8" }}>給与所得控除</span>
+                      <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 15, color: "#8a9ab0" }}>− {fmt(salaryDeduction)}</span>
                     </div>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                      <span style={{ fontSize: 13, color: "#7da0b8" }}>給与所得</span>
-                      <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 14, color: "#e0f2fe" }}>{fmt(salaryIncome)}</span>
+                      <span style={{ fontSize: 14, color: "#7da0b8" }}>給与所得</span>
+                      <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 15, color: "#e0f2fe" }}>{fmt(salaryIncome)}</span>
                     </div>
                   </>
                 )}
                 {hasBusiness && hasSalary && (
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "4px 0", borderTop: "1px dashed rgba(56,189,248,0.15)" }}>
-                    <span style={{ fontSize: 13, color: "#a0c4d8", fontWeight: 600 }}>合計所得金額</span>
-                    <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 15, fontWeight: 600, color: "#e0f2fe" }}>{fmt(effectiveIncome)}</span>
+                    <span style={{ fontSize: 14, color: "#a0c4d8", fontWeight: 600 }}>合計所得金額</span>
+                    <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 16, fontWeight: 600, color: "#e0f2fe" }}>{fmt(effectiveIncome)}</span>
                   </div>
                 )}
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                  <span style={{ fontSize: 13, color: "#7da0b8" }}>基礎控除</span>
-                  <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 14, color: "#fbbf24" }}>− {fmt(basicDeductionInfo.amount)}</span>
+                  <span style={{ fontSize: 14, color: "#7da0b8" }}>基礎控除</span>
+                  <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 15, color: "#fbbf24" }}>− {fmt(basicDeductionInfo.amount)}</span>
                 </div>
                 {manualDeductionsExFurusato > 0 && (
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                    <span style={{ fontSize: 13, color: "#7da0b8" }}>その他控除</span>
-                    <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 14, color: "#fbbf24" }}>− {fmt(manualDeductionsExFurusato)}</span>
+                    <span style={{ fontSize: 14, color: "#7da0b8" }}>その他控除</span>
+                    <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 15, color: "#fbbf24" }}>− {fmt(manualDeductionsExFurusato)}</span>
                   </div>
                 )}
                 {spouseDeductionAmount > 0 && (
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                    <span style={{ fontSize: 13, color: "#7da0b8" }}>配偶者控除</span>
-                    <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 14, color: "#fbbf24" }}>− {fmt(spouseDeductionAmount)}</span>
+                    <span style={{ fontSize: 14, color: "#7da0b8" }}>配偶者控除</span>
+                    <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 15, color: "#fbbf24" }}>− {fmt(spouseDeductionAmount)}</span>
                   </div>
                 )}
                 {blueReturnAmount > 0 && (
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                    <span style={{ fontSize: 13, color: "#7da0b8" }}>青色申告特別控除</span>
-                    <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 14, color: "#fbbf24" }}>− {fmt(blueReturnAmount)}</span>
+                    <span style={{ fontSize: 14, color: "#7da0b8" }}>青色申告特別控除</span>
+                    <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 15, color: "#fbbf24" }}>− {fmt(blueReturnAmount)}</span>
                   </div>
                 )}
                 {dependentDeduction > 0 && (
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                    <span style={{ fontSize: 13, color: "#7da0b8" }}>扶養控除（{dependentCount}人）</span>
-                    <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 14, color: "#fbbf24" }}>− {fmt(dependentDeduction)}</span>
+                    <span style={{ fontSize: 14, color: "#7da0b8" }}>扶養控除（{dependentCount}人）</span>
+                    <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 15, color: "#fbbf24" }}>− {fmt(dependentDeduction)}</span>
                   </div>
                 )}
                 {nenkinAmount > 0 && (
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                    <span style={{ fontSize: 13, color: "#7da0b8" }}>国民年金</span>
-                    <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 14, color: "#fbbf24" }}>− {fmt(nenkinAmount)}</span>
+                    <span style={{ fontSize: 14, color: "#7da0b8" }}>国民年金</span>
+                    <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 15, color: "#fbbf24" }}>− {fmt(nenkinAmount)}</span>
                   </div>
                 )}
                 {lifeInsCredit > 0 && (
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                    <span style={{ fontSize: 13, color: "#7da0b8" }}>生命保険料控除</span>
-                    <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 14, color: "#fbbf24" }}>− {fmt(lifeInsCredit)}</span>
+                    <span style={{ fontSize: 14, color: "#7da0b8" }}>生命保険料控除</span>
+                    <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 15, color: "#fbbf24" }}>− {fmt(lifeInsCredit)}</span>
                   </div>
                 )}
                 {earthquakeCredit > 0 && (
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                    <span style={{ fontSize: 13, color: "#7da0b8" }}>地震保険料控除</span>
-                    <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 14, color: "#fbbf24" }}>− {fmt(earthquakeCredit)}</span>
+                    <span style={{ fontSize: 14, color: "#7da0b8" }}>地震保険料控除</span>
+                    <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 15, color: "#fbbf24" }}>− {fmt(earthquakeCredit)}</span>
                   </div>
                 )}
                 {furusatoIncomeDeduction > 0 && (
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                    <span style={{ fontSize: 13, color: "#7da0b8" }}>寄附金控除 <span style={{ fontSize: 10, color: "#4a7a94" }}>（ふるさと納税）</span></span>
-                    <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 14, color: "#fbbf24" }}>− {fmt(furusatoIncomeDeduction)}</span>
+                    <span style={{ fontSize: 14, color: "#7da0b8" }}>寄附金控除 <span style={{ fontSize: 11, color: "#4a7a94" }}>（ふるさと納税）</span></span>
+                    <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 15, color: "#fbbf24" }}>− {fmt(furusatoIncomeDeduction)}</span>
                   </div>
                 )}
                 <div style={{ borderTop: "1px solid rgba(56,189,248,0.2)", margin: "6px 0" }} />
@@ -893,10 +893,10 @@ export default function TaxCalculator() {
                   padding: "10px 14px", borderRadius: 10,
                   background: "linear-gradient(135deg, rgba(56,189,248,0.1), rgba(56,189,248,0.05))",
                   border: "1px solid rgba(56,189,248,0.2)" }}>
-                  <span style={{ fontSize: 15, fontWeight: 700, color: "#c0d8e8" }}>課税所得額</span>
-                  <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 22, fontWeight: 600, color: "#38bdf8" }}>{fmt(taxableIncome)}</span>
+                  <span style={{ fontSize: 16, fontWeight: 700, color: "#c0d8e8" }}>課税所得額</span>
+                  <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 24, fontWeight: 600, color: "#38bdf8" }}>{fmt(taxableIncome)}</span>
                 </div>
-                <div style={{ fontSize: 11, color: "#4a7a94", textAlign: "right", marginTop: 2 }}>
+                <div style={{ fontSize: 12, color: "#4a7a94", textAlign: "right", marginTop: 2 }}>
                   （千円未満切捨て）
                 </div>
               </div>
@@ -905,14 +905,14 @@ export default function TaxCalculator() {
             {/* Summary banner */}
             <div style={{ background: "linear-gradient(135deg, rgba(56,189,248,0.12), rgba(139,92,246,0.08))",
               border: "1px solid rgba(56,189,248,0.2)", borderRadius: 16, padding: "20px 20px 16px", marginBottom: 16, textAlign: "center" }}>
-              <div style={{ fontSize: 12, color: "#7da0b8", fontWeight: 600, marginBottom: 8 }}>
+              <div style={{ fontSize: 13, color: "#7da0b8", fontWeight: 600, marginBottom: 8 }}>
                 年間の税金・社会保険料の合計（概算）
               </div>
-              <div style={{ fontSize: 34, fontFamily: "'DM Mono', monospace", fontWeight: 500, color: "#38bdf8", letterSpacing: -1 }}>
+              <div style={{ fontSize: 38, fontFamily: "'DM Mono', monospace", fontWeight: 500, color: "#38bdf8", letterSpacing: -1 }}>
                 {fmt(totalBurden)}
               </div>
               {effectiveIncome > 0 && (
-                <div style={{ fontSize: 12, color: "#5a8ea8", marginTop: 8 }}>
+                <div style={{ fontSize: 13, color: "#5a8ea8", marginTop: 8 }}>
                   所得に対する負担率 <span style={{ fontFamily: "'DM Mono', monospace", color: "#7dd3fc", fontWeight: 600 }}>{pct(totalBurden / effectiveIncome)}</span>
                 </div>
               )}
@@ -927,8 +927,8 @@ export default function TaxCalculator() {
                 ].map((p) => (
                   <div key={p.label} style={{ flex: 1, padding: "10px 8px", borderRadius: 10,
                     background: "rgba(0,0,0,0.2)", border: "1px solid rgba(255,255,255,0.06)" }}>
-                    <div style={{ fontSize: 11, color: "#5a8ea8", marginBottom: 4 }}>{p.label}</div>
-                    <div style={{ fontFamily: "'DM Mono', monospace", fontSize: 14, fontWeight: 600, color: p.color }}>
+                    <div style={{ fontSize: 12, color: "#5a8ea8", marginBottom: 4 }}>{p.label}</div>
+                    <div style={{ fontFamily: "'DM Mono', monospace", fontSize: 15, fontWeight: 600, color: p.color }}>
                       {fmt(p.amount)}
                     </div>
                   </div>
@@ -939,11 +939,11 @@ export default function TaxCalculator() {
               {effectiveIncome > 0 && (
                 <div style={{ marginTop: 12, padding: "8px 12px", borderRadius: 8,
                   background: "rgba(250,204,21,0.06)", border: "1px solid rgba(250,204,21,0.1)" }}>
-                  <span style={{ fontSize: 12, color: "#8a7a4a" }}>手取り概算 </span>
-                  <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 16, fontWeight: 600, color: "#fbbf24" }}>
+                  <span style={{ fontSize: 13, color: "#8a7a4a" }}>手取り概算 </span>
+                  <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 18, fontWeight: 600, color: "#fbbf24" }}>
                     {fmt(effectiveIncome - totalBurden)}
                   </span>
-                  <span style={{ fontSize: 11, color: "#6a6a4a", marginLeft: 6 }}>（所得 − 税・国保）</span>
+                  <span style={{ fontSize: 12, color: "#6a6a4a", marginLeft: 6 }}>（所得 − 税・国保）</span>
                 </div>
               )}
 
@@ -953,12 +953,12 @@ export default function TaxCalculator() {
                   background: "rgba(251,146,60,0.06)", border: "1px solid rgba(251,146,60,0.15)" }}>
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>
                     <Target size={13} style={{ color: "#fb923c" }} />
-                    <span style={{ fontSize: 12, color: "#9a6a3a" }}>ふるさと納税の目安上限額 </span>
-                    <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 16, fontWeight: 600, color: "#fb923c" }}>
+                    <span style={{ fontSize: 13, color: "#9a6a3a" }}>ふるさと納税の目安上限額 </span>
+                    <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 18, fontWeight: 600, color: "#fb923c" }}>
                       {fmt(furusatoLimit)}
                     </span>
                   </div>
-                  <div style={{ fontSize: 10, color: "#7a5a3a", textAlign: "center", marginTop: 3 }}>
+                  <div style={{ fontSize: 11, color: "#7a5a3a", textAlign: "center", marginTop: 3 }}>
                     この金額以内なら自己負担2,000円で寄附可能（目安）
                   </div>
                 </div>
@@ -977,7 +977,7 @@ export default function TaxCalculator() {
                   flex: 1, padding: "8px 4px", borderRadius: 8, border: "none",
                   background: activeTab === t.key ? "rgba(56,189,248,0.15)" : "transparent",
                   color: activeTab === t.key ? "#7dd3fc" : "#4a7a94", cursor: "pointer",
-                  fontSize: 12, fontWeight: 600, display: "flex", alignItems: "center", justifyContent: "center", gap: 4 }}>{t.icon} {t.label}</button>
+                  fontSize: 13, fontWeight: 600, display: "flex", alignItems: "center", justifyContent: "center", gap: 4 }}>{t.icon} {t.label}</button>
               ))}
             </div>
 
@@ -992,25 +992,25 @@ export default function TaxCalculator() {
                   borderRadius: 16, padding: 20, marginBottom: 16, textAlign: "center" }}>
                   {withholdingNum > 0 ? (
                     <>
-                      <div style={{ fontSize: 13, color: "#7da0b8", fontWeight: 600, marginBottom: 4 }}>
+                      <div style={{ fontSize: 14, color: "#7da0b8", fontWeight: 600, marginBottom: 4 }}>
                         {incomeTax.isRefund ? <><CheckCircle size={14} style={{ display: "inline", verticalAlign: "middle", marginRight: 4 }} />還付金額</> : "追加納付額"}
                       </div>
-                      <div style={{ fontSize: 32, fontFamily: "'DM Mono', monospace", fontWeight: 500,
+                      <div style={{ fontSize: 36, fontFamily: "'DM Mono', monospace", fontWeight: 500,
                         color: incomeTax.isRefund ? "#34d399" : "#38bdf8" }}>{fmtSign(incomeTax.payment)}</div>
-                      <div style={{ fontSize: 12, color: "#5a8ea8", marginTop: 6 }}>
+                      <div style={{ fontSize: 13, color: "#5a8ea8", marginTop: 6 }}>
                         所得税 {fmt(incomeTax.total)} − 源泉 {fmt(withholdingNum)}
                       </div>
                     </>
                   ) : (
                     <>
-                      <div style={{ fontSize: 13, color: "#7da0b8", fontWeight: 600, marginBottom: 4 }}>所得税額（復興税込）</div>
-                      <div style={{ fontSize: 32, fontFamily: "'DM Mono', monospace", fontWeight: 500, color: "#38bdf8" }}>{fmt(incomeTax.total)}</div>
+                      <div style={{ fontSize: 14, color: "#7da0b8", fontWeight: 600, marginBottom: 4 }}>所得税額（復興税込）</div>
+                      <div style={{ fontSize: 36, fontFamily: "'DM Mono', monospace", fontWeight: 500, color: "#38bdf8" }}>{fmt(incomeTax.total)}</div>
                     </>
                   )}
                 </div>
 
                 <Card>
-                  <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 12, color: "#a0c4d8" }}>計算の内訳</div>
+                  <div style={{ fontSize: 15, fontWeight: 600, marginBottom: 12, color: "#a0c4d8" }}>計算の内訳</div>
                   <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                     <ResultRow label="課税所得" value={fmt(incomeTax.taxableIncome)} />
                     <ResultRow label="税率" value={`${(incomeTax.rate * 100).toFixed(0)}%`} />
@@ -1023,10 +1023,10 @@ export default function TaxCalculator() {
 
                 {barData.length > 0 && (
                   <Card>
-                    <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 12, color: "#a0c4d8" }}>累進課税の内訳</div>
+                    <div style={{ fontSize: 15, fontWeight: 600, marginBottom: 12, color: "#a0c4d8" }}>累進課税の内訳</div>
                     {barData.map((d, i) => (
                       <div key={i} style={{ marginBottom: 8 }}>
-                        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, marginBottom: 3 }}>
+                        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, marginBottom: 3 }}>
                           <span style={{ color: "#7da0b8" }}>{(d.rate * 100).toFixed(0)}% <span style={{ color: "#4a6a7e" }}>({fmt(d.min)}〜)</span></span>
                           <span style={{ fontFamily: "'DM Mono', monospace", color: "#a0c4d8" }}>{fmt(d.amount)}</span>
                         </div>
@@ -1047,13 +1047,13 @@ export default function TaxCalculator() {
               <>
                 <div style={{ background: "linear-gradient(135deg, rgba(139,92,246,0.12), rgba(109,72,216,0.06))",
                   border: "1px solid rgba(139,92,246,0.25)", borderRadius: 16, padding: 20, marginBottom: 16, textAlign: "center" }}>
-                  <div style={{ fontSize: 13, color: "#7da0b8", fontWeight: 600, marginBottom: 4 }}>住民税額（年額概算）</div>
-                  <div style={{ fontSize: 32, fontFamily: "'DM Mono', monospace", fontWeight: 500, color: "#a78bfa" }}>{fmt(residentTax.total)}</div>
-                  <div style={{ fontSize: 12, color: "#5a8ea8", marginTop: 6 }}>月額約 {fmt(Math.ceil(residentTax.total / 12))}</div>
+                  <div style={{ fontSize: 14, color: "#7da0b8", fontWeight: 600, marginBottom: 4 }}>住民税額（年額概算）</div>
+                  <div style={{ fontSize: 36, fontFamily: "'DM Mono', monospace", fontWeight: 500, color: "#a78bfa" }}>{fmt(residentTax.total)}</div>
+                  <div style={{ fontSize: 13, color: "#5a8ea8", marginTop: 6 }}>月額約 {fmt(Math.ceil(residentTax.total / 12))}</div>
                 </div>
 
                 <Card>
-                  <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 12, color: "#a0c4d8" }}>計算の内訳</div>
+                  <div style={{ fontSize: 15, fontWeight: 600, marginBottom: 12, color: "#a0c4d8" }}>計算の内訳</div>
                   <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                     <ResultRow label={hasBusiness && hasSalary ? "合計所得金額" : hasSalary ? "給与所得" : "事業所得"} value={fmt(effectiveIncome)} />
                     <ResultRow label="基礎控除" value={`− ${fmt(430_000)}`} sub="住民税は43万円" />
@@ -1081,7 +1081,7 @@ export default function TaxCalculator() {
 
                 {residentTax.furusatoCredit > 0 && (
                   <div style={{ padding: "12px 16px", borderRadius: 10, background: "rgba(250,204,21,0.06)",
-                    border: "1px solid rgba(250,204,21,0.12)", fontSize: 12, color: "#8a7a4a", lineHeight: 1.7, marginBottom: 12 }}>
+                    border: "1px solid rgba(250,204,21,0.12)", fontSize: 13, color: "#8a7a4a", lineHeight: 1.7, marginBottom: 12 }}>
                     <Target size={13} style={{ display: "inline", verticalAlign: "middle", marginRight: 4 }} />ふるさと納税 {fmt(furusatoAmount)} の控除内訳：所得税の寄附金控除で約 {fmt(Math.floor(furusatoIncomeDeduction * (incomeTax?.rate || 0.05) * 1.021))}、
                     住民税の税額控除で {fmt(residentTax.furusatoCredit)}、合計約 {fmt(Math.floor(furusatoIncomeDeduction * (incomeTax?.rate || 0.05) * 1.021) + residentTax.furusatoCredit)} の軽減
                     （自己負担 ¥2,000）
@@ -1093,12 +1093,12 @@ export default function TaxCalculator() {
                     border: "1px solid rgba(251,146,60,0.15)", marginBottom: 12 }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 6 }}>
                       <Target size={14} style={{ color: "#fb923c" }} />
-                      <span style={{ fontSize: 13, fontWeight: 600, color: "#9a6a3a" }}>ふるさと納税の目安上限額</span>
+                      <span style={{ fontSize: 14, fontWeight: 600, color: "#9a6a3a" }}>ふるさと納税の目安上限額</span>
                     </div>
-                    <div style={{ fontFamily: "'DM Mono', monospace", fontSize: 22, fontWeight: 600, color: "#fb923c", marginBottom: 6 }}>
+                    <div style={{ fontFamily: "'DM Mono', monospace", fontSize: 24, fontWeight: 600, color: "#fb923c", marginBottom: 6 }}>
                       {fmt(furusatoLimit)}
                     </div>
-                    <div style={{ fontSize: 11, color: "#7a5a3a", lineHeight: 1.6 }}>
+                    <div style={{ fontSize: 12, color: "#7a5a3a", lineHeight: 1.6 }}>
                       この金額以内であれば自己負担2,000円で寄附可能です（目安）。
                       住民税の所得割 {fmt(residentTax.incomeRate)} × 20% ÷ (100% − 10% − 所得税率{(incomeTax.rate * 100).toFixed(0)}% × 1.021) + 2,000円 で算出しています。
                     </div>
@@ -1106,7 +1106,7 @@ export default function TaxCalculator() {
                 )}
 
                 <div style={{ padding: "12px 16px", borderRadius: 10, background: "rgba(139,92,246,0.06)",
-                  border: "1px solid rgba(139,92,246,0.12)", fontSize: 12, color: "#7a6a9a", lineHeight: 1.7 }}>
+                  border: "1px solid rgba(139,92,246,0.12)", fontSize: 13, color: "#7a6a9a", lineHeight: 1.7 }}>
                   <Lightbulb size={13} style={{ display: "inline", verticalAlign: "middle", marginRight: 4 }} />住民税の基礎控除は所得税と異なり43万円（据え置き）です。税率は一律10%（市民税6%＋県民税4%）で、別途均等割がかかります。ふるさと納税は住民税では「税額控除」として差し引かれます。
                 </div>
               </>
@@ -1117,13 +1117,13 @@ export default function TaxCalculator() {
               <>
                 <div style={{ background: "linear-gradient(135deg, rgba(251,146,60,0.12), rgba(234,88,12,0.06))",
                   border: "1px solid rgba(251,146,60,0.25)", borderRadius: 16, padding: 20, marginBottom: 16, textAlign: "center" }}>
-                  <div style={{ fontSize: 13, color: "#7da0b8", fontWeight: 600, marginBottom: 4 }}>個人事業税（年額概算）</div>
-                  <div style={{ fontSize: 32, fontFamily: "'DM Mono', monospace", fontWeight: 500, color: "#fb923c" }}>{fmt(businessTax)}</div>
-                  <div style={{ fontSize: 12, color: "#5a8ea8", marginTop: 6 }}>8月・11月の年2回で納付</div>
+                  <div style={{ fontSize: 14, color: "#7da0b8", fontWeight: 600, marginBottom: 4 }}>個人事業税（年額概算）</div>
+                  <div style={{ fontSize: 36, fontFamily: "'DM Mono', monospace", fontWeight: 500, color: "#fb923c" }}>{fmt(businessTax)}</div>
+                  <div style={{ fontSize: 13, color: "#5a8ea8", marginTop: 6 }}>8月・11月の年2回で納付</div>
                 </div>
 
                 <Card>
-                  <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 12, color: "#a0c4d8" }}>計算の内訳</div>
+                  <div style={{ fontSize: 15, fontWeight: 600, marginBottom: 12, color: "#a0c4d8" }}>計算の内訳</div>
                   <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                     <ResultRow label="事業所得" value={fmt(revenueNum)} />
                     {blueReturnAmount > 0 && <ResultRow label="青色申告特別控除を加算" value={`+ ${fmt(blueReturnAmount)}`} sub="事業税では適用外" />}
@@ -1134,7 +1134,7 @@ export default function TaxCalculator() {
                 </Card>
 
                 <div style={{ padding: "12px 16px", borderRadius: 10, background: "rgba(251,146,60,0.06)",
-                  border: "1px solid rgba(251,146,60,0.12)", fontSize: 12, color: "#8a6a3a", lineHeight: 1.7 }}>
+                  border: "1px solid rgba(251,146,60,0.12)", fontSize: 13, color: "#8a6a3a", lineHeight: 1.7 }}>
                   <Lightbulb size={13} style={{ display: "inline", verticalAlign: "middle", marginRight: 4 }} />
                   個人事業税は所得が290万円を超える場合にかかります。青色申告特別控除は事業税の計算では差し引けないため、所得に加算してから計算します。なお事業税は翌年の経費（租税公課）として計上できます。税率は業種により3〜5%ですが、ほとんどの業種は5%です。
                 </div>
@@ -1146,13 +1146,13 @@ export default function TaxCalculator() {
               <>
                 <div style={{ background: "linear-gradient(135deg, rgba(52,211,153,0.12), rgba(16,185,129,0.06))",
                   border: "1px solid rgba(52,211,153,0.25)", borderRadius: 16, padding: 20, marginBottom: 16, textAlign: "center" }}>
-                  <div style={{ fontSize: 13, color: "#7da0b8", fontWeight: 600, marginBottom: 4 }}>国民健康保険料（年額概算）</div>
-                  <div style={{ fontSize: 32, fontFamily: "'DM Mono', monospace", fontWeight: 500, color: "#34d399" }}>{fmt(nhiResult.total)}</div>
-                  <div style={{ fontSize: 12, color: "#5a8ea8", marginTop: 6 }}>月額約 {fmt(Math.ceil(nhiResult.total / 12))}</div>
+                  <div style={{ fontSize: 14, color: "#7da0b8", fontWeight: 600, marginBottom: 4 }}>国民健康保険料（年額概算）</div>
+                  <div style={{ fontSize: 36, fontFamily: "'DM Mono', monospace", fontWeight: 500, color: "#34d399" }}>{fmt(nhiResult.total)}</div>
+                  <div style={{ fontSize: 13, color: "#5a8ea8", marginTop: 6 }}>月額約 {fmt(Math.ceil(nhiResult.total / 12))}</div>
                 </div>
 
                 <Card>
-                  <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 12, color: "#a0c4d8" }}>算定基礎額</div>
+                  <div style={{ fontSize: 15, fontWeight: 600, marginBottom: 12, color: "#a0c4d8" }}>算定基礎額</div>
                   <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 16 }}>
                     <ResultRow label={hasBusiness && hasSalary ? "合計所得金額" : hasSalary ? "給与所得" : "事業所得"} value={fmt(effectiveIncome)} />
                     <ResultRow label="基礎控除" value={`− ${fmt(430_000)}`} sub="43万円" />
@@ -1166,7 +1166,7 @@ export default function TaxCalculator() {
                     ...(nhiCareMembers > 0 ? [{ title: "介護分（40〜64歳）", income: nhiResult.careIncome, person: nhiResult.carePerson, total: nhiResult.careTotal, cap: nhiRates.care_cap, rate: nhiRates.care_income_rate, perPerson: nhiRates.care_per_person, color: "#a78bfa" }] : []),
                   ].map((c) => (
                     <div key={c.title} style={{ marginBottom: 14, padding: "10px 12px", borderRadius: 10, background: "rgba(0,0,0,0.15)" }}>
-                      <div style={{ fontSize: 13, fontWeight: 600, color: c.color, marginBottom: 8 }}>{c.title}</div>
+                      <div style={{ fontSize: 14, fontWeight: 600, color: c.color, marginBottom: 8 }}>{c.title}</div>
                       <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                         <ResultRow label="所得割" value={fmt(c.income)} sub={`${c.rate}%`} />
                         <ResultRow label="均等割" value={fmt(c.person)} sub={`${c.perPerson.toLocaleString()}円×${c.title.includes("介護") ? nhiCareMembers : nhiMembers}人`} />
@@ -1180,7 +1180,7 @@ export default function TaxCalculator() {
                 </Card>
 
                 <div style={{ padding: "12px 16px", borderRadius: 10, background: "rgba(52,211,153,0.06)",
-                  border: "1px solid rgba(52,211,153,0.12)", fontSize: 12, color: "#4a8a6a", lineHeight: 1.7 }}>
+                  border: "1px solid rgba(52,211,153,0.12)", fontSize: 13, color: "#4a8a6a", lineHeight: 1.7 }}>
                   <Lightbulb size={13} style={{ display: "inline", verticalAlign: "middle", marginRight: 4 }} />国保の料率は自治体ごとに大きく異なります。上記はデフォルトの参考値です。お住まいの自治体の料率は「国保料率を調整」から変更できます。また、世帯の所得が一定以下の場合の軽減措置（7割・5割・2割軽減）は反映していません。
                 </div>
               </>
@@ -1189,7 +1189,7 @@ export default function TaxCalculator() {
             {/* Disclaimer */}
             <div style={{ marginTop: 16, padding: "14px 16px", borderRadius: 10,
               background: "rgba(250,204,21,0.06)", border: "1px solid rgba(250,204,21,0.12)",
-              fontSize: 12, color: "#8a7a4a", lineHeight: 1.7 }}>
+              fontSize: 13, color: "#8a7a4a", lineHeight: 1.7 }}>
               <AlertTriangle size={13} style={{ display: "inline", verticalAlign: "middle", marginRight: 4 }} />すべての金額は概算です。住宅ローン控除等の税額控除、国保の軽減措置・減免は含まれていません。個人事業税の税率は業種により異なる場合があります（デフォルト5%）。正確な金額は税務署・税理士・各自治体にご確認ください。
             </div>
           </>
@@ -1197,11 +1197,11 @@ export default function TaxCalculator() {
 
         {/* Reference tables */}
         <details style={{ marginTop: 20 }}>
-          <summary style={{ cursor: "pointer", fontSize: 13, color: "#5a8ea8", fontWeight: 600, padding: "8px 0" }}>
+          <summary style={{ cursor: "pointer", fontSize: 14, color: "#5a8ea8", fontWeight: 600, padding: "8px 0" }}>
             <ClipboardList size={13} style={{ display: "inline", verticalAlign: "middle", marginRight: 4 }} /> 基礎控除額の一覧（{taxYear === "r7r8" ? "令和7・8年" : "令和9年以後"}）
           </summary>
           <div style={{ marginTop: 8, background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 12, overflow: "hidden" }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12 }}>
+            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
               <thead>
                 <tr style={{ background: "rgba(56,189,248,0.08)" }}>
                   {["合計所得金額", "所得税", "住民税"].map((h) => (
@@ -1214,9 +1214,9 @@ export default function TaxCalculator() {
                   const isActive = effectiveIncome > 0 && effectiveIncome >= t.min && effectiveIncome <= t.max;
                   return (
                     <tr key={i} style={{ background: isActive ? "rgba(56,189,248,0.1)" : "transparent" }}>
-                      <td style={{ padding: "8px 12px", color: isActive ? "#38bdf8" : "#7da0b8", borderBottom: "1px solid rgba(255,255,255,0.04)", fontSize: 12 }}>{t.label}</td>
+                      <td style={{ padding: "8px 12px", color: isActive ? "#38bdf8" : "#7da0b8", borderBottom: "1px solid rgba(255,255,255,0.04)", fontSize: 13 }}>{t.label}</td>
                       <td style={{ padding: "8px 12px", fontFamily: "'DM Mono', monospace", fontWeight: isActive ? 700 : 400, color: isActive ? "#38bdf8" : "#a0c4d8", borderBottom: "1px solid rgba(255,255,255,0.04)" }}>{fmt(t.amount)}</td>
-                      <td style={{ padding: "8px 12px", fontFamily: "'DM Mono', monospace", color: isActive ? "#a78bfa" : "#7da0b8", borderBottom: "1px solid rgba(255,255,255,0.04)", fontSize: 11 }}>
+                      <td style={{ padding: "8px 12px", fontFamily: "'DM Mono', monospace", color: isActive ? "#a78bfa" : "#7da0b8", borderBottom: "1px solid rgba(255,255,255,0.04)", fontSize: 12 }}>
                         {t.max <= 24_000_000 ? "¥430,000" : t.max <= 24_500_000 ? "¥290,000" : t.max <= 25_000_000 ? "¥150,000" : "¥0"}
                       </td>
                     </tr>
@@ -1228,9 +1228,9 @@ export default function TaxCalculator() {
         </details>
 
         <details style={{ marginTop: 12 }}>
-          <summary style={{ cursor: "pointer", fontSize: 13, color: "#5a8ea8", fontWeight: 600, padding: "8px 0" }}><BarChart3 size={13} style={{ display: "inline", verticalAlign: "middle", marginRight: 4 }} /> 所得税の速算表</summary>
+          <summary style={{ cursor: "pointer", fontSize: 14, color: "#5a8ea8", fontWeight: 600, padding: "8px 0" }}><BarChart3 size={13} style={{ display: "inline", verticalAlign: "middle", marginRight: 4 }} /> 所得税の速算表</summary>
           <div style={{ marginTop: 8, background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 12, overflow: "hidden" }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12 }}>
+            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
               <thead>
                 <tr style={{ background: "rgba(56,189,248,0.08)" }}>
                   {["課税所得金額", "税率", "控除額"].map((h) => (
@@ -1243,11 +1243,11 @@ export default function TaxCalculator() {
                   const isActive = incomeTax && taxableIncome >= b.min && taxableIncome <= b.max;
                   return (
                     <tr key={i} style={{ background: isActive ? "rgba(56,189,248,0.1)" : "transparent" }}>
-                      <td style={{ padding: "8px 12px", color: isActive ? "#38bdf8" : "#7da0b8", fontFamily: "'DM Mono', monospace", borderBottom: "1px solid rgba(255,255,255,0.04)", fontSize: 11 }}>
+                      <td style={{ padding: "8px 12px", color: isActive ? "#38bdf8" : "#7da0b8", fontFamily: "'DM Mono', monospace", borderBottom: "1px solid rgba(255,255,255,0.04)", fontSize: 12 }}>
                         {b.max === Infinity ? `${(b.min / 10000).toLocaleString()}万〜` : `${(b.min / 10000).toLocaleString()}万〜${(b.max / 10000).toLocaleString()}万`}
                       </td>
                       <td style={{ padding: "8px 12px", fontWeight: isActive ? 700 : 400, color: isActive ? "#38bdf8" : "#a0c4d8", borderBottom: "1px solid rgba(255,255,255,0.04)" }}>{(b.rate * 100).toFixed(0)}%</td>
-                      <td style={{ padding: "8px 12px", fontFamily: "'DM Mono', monospace", color: isActive ? "#38bdf8" : "#7da0b8", borderBottom: "1px solid rgba(255,255,255,0.04)", fontSize: 11 }}>{fmt(b.deduction)}</td>
+                      <td style={{ padding: "8px 12px", fontFamily: "'DM Mono', monospace", color: isActive ? "#38bdf8" : "#7da0b8", borderBottom: "1px solid rgba(255,255,255,0.04)", fontSize: 12 }}>{fmt(b.deduction)}</td>
                     </tr>
                   );
                 })}
