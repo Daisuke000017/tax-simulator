@@ -76,7 +76,7 @@ const MoneyInput = ({ label, sublabel, value, onChange, placeholder, icon }) => 
 
 const DeductionRow = ({ item, onAmountChange, onRemove, autoValue }) => (
   <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
-    <span style={{ flex: "0 0 auto", minWidth: 100, fontSize: 13, color: "#7da0b8", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{item.label}</span>
+    <span style={{ flex: "0 0 auto", minWidth: 80, fontSize: 13, color: "#7da0b8", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{item.label}</span>
     <div style={{ flex: 1, position: "relative" }}>
       {autoValue !== undefined ? (
         <div style={{ width: "100%", boxSizing: "border-box", padding: "8px 40px 8px 12px", fontSize: 16,
@@ -138,8 +138,8 @@ const ResultRow = ({ label, value, highlight, sub }) => (
 );
 
 const NumberStepper = ({ label, value, onChange, min = 0, max = 10 }) => (
-  <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-    <span style={{ fontSize: 13, color: "#7da0b8", minWidth: 160 }}>{label}</span>
+  <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+    <span style={{ fontSize: 13, color: "#7da0b8", minWidth: 100, flex: "0 0 auto" }}>{label}</span>
     <div style={{ display: "flex", alignItems: "center", gap: 0 }}>
       <button onClick={() => onChange(Math.max(min, value - 1))} style={{
         width: 32, height: 32, borderRadius: "8px 0 0 8px", border: "1px solid rgba(56,189,248,0.2)",
@@ -533,7 +533,7 @@ export default function TaxCalculator() {
           <StepHeader step="2" title="所得控除" subtitle="基礎控除は所得に応じて自動計算されます" />
           <DeductionRow item={{ label: "基礎控除" }} onAmountChange={() => {}} autoValue={basicDeductionInfo.amount} />
           {effectiveIncome > 0 && (
-            <div style={{ marginBottom: 12, marginTop: -4, marginLeft: 108, padding: "4px 10px",
+            <div style={{ marginBottom: 12, marginTop: -4, marginLeft: 0, paddingLeft: 8, padding: "4px 10px",
               borderRadius: 6, background: "rgba(52,211,153,0.08)", border: "1px solid rgba(52,211,153,0.15)",
               fontSize: 11, color: "#34d399", display: "inline-block" }}>
               {basicDeductionInfo.label}
@@ -544,16 +544,16 @@ export default function TaxCalculator() {
           )}
 
           {/* 配偶者控除 */}
-          <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
-            <span style={{ flex: "0 0 auto", minWidth: 100, fontSize: 13, color: "#7da0b8" }}>配偶者控除</span>
-            <div style={{ flex: 1, display: "flex", gap: 4 }}>
+          <div style={{ marginBottom: 10 }}>
+            <div style={{ fontSize: 13, color: "#7da0b8", marginBottom: 6 }}>配偶者控除</div>
+            <div style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
               {[
                 { key: "none", label: "なし" },
                 { key: "general", label: "一般（38万円）" },
                 { key: "elderly", label: "老人（48万円）" },
               ].map((opt) => (
                 <button key={opt.key} onClick={() => setSpouseDeduction(opt.key)} style={{
-                  flex: 1, padding: "7px 4px", fontSize: 11, fontWeight: 600, borderRadius: 7,
+                  flex: 1, minWidth: 80, padding: "7px 4px", fontSize: 11, fontWeight: 600, borderRadius: 7,
                   border: `1px solid ${spouseDeduction === opt.key ? "rgba(56,189,248,0.4)" : "rgba(56,189,248,0.15)"}`,
                   background: spouseDeduction === opt.key ? "rgba(56,189,248,0.15)" : "rgba(0,0,0,0.2)",
                   color: spouseDeduction === opt.key ? "#7dd3fc" : "#5a8ea8",
@@ -566,9 +566,9 @@ export default function TaxCalculator() {
           )}
 
           {/* 青色申告特別控除 */}
-          <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
-            <span style={{ flex: "0 0 auto", minWidth: 100, fontSize: 13, color: "#7da0b8" }}>申告区分</span>
-            <div style={{ flex: 1, display: "flex", gap: 4, flexWrap: "wrap" }}>
+          <div style={{ marginBottom: 10 }}>
+            <div style={{ fontSize: 13, color: "#7da0b8", marginBottom: 6 }}>申告区分</div>
+            <div style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
               {[
                 { key: "none", label: "白色 / なし" },
                 { key: "e65", label: "青色（電子）65万" },
@@ -576,7 +576,7 @@ export default function TaxCalculator() {
                 { key: "simple10", label: "青色（簡易）10万" },
               ].map((opt) => (
                 <button key={opt.key} onClick={() => setBlueReturn(opt.key)} style={{
-                  flex: "1 1 auto", minWidth: 0, padding: "7px 6px", fontSize: 11, fontWeight: 600, borderRadius: 7,
+                  flex: "1 1 auto", minWidth: 70, padding: "7px 6px", fontSize: 11, fontWeight: 600, borderRadius: 7,
                   border: `1px solid ${blueReturn === opt.key ? "rgba(56,189,248,0.4)" : "rgba(56,189,248,0.15)"}`,
                   background: blueReturn === opt.key ? "rgba(56,189,248,0.15)" : "rgba(0,0,0,0.2)",
                   color: blueReturn === opt.key ? "#7dd3fc" : "#5a8ea8",
@@ -591,10 +591,10 @@ export default function TaxCalculator() {
           {/* 扶養控除 */}
           <div style={{ marginBottom: 10 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
-              <span style={{ flex: "0 0 auto", minWidth: 100, fontSize: 13, color: "#7da0b8" }}>扶養控除</span>
+              <span style={{ flex: "0 0 auto", minWidth: 80, fontSize: 13, color: "#7da0b8" }}>扶養控除</span>
               <span style={{ fontSize: 10, color: "#4a7a94" }}>16歳未満は対象外（児童手当）</span>
             </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 6, marginLeft: 108 }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 6, marginLeft: 0, paddingLeft: 8 }}>
               {[
                 { label: "16〜18歳（38万）", val: dep16to18, set: setDep16to18 },
                 { label: "19〜22歳（63万）", val: dep19to22, set: setDep19to22 },
@@ -603,7 +603,7 @@ export default function TaxCalculator() {
                 { label: "70歳以上 別居（48万）", val: dep70other, set: setDep70other },
               ].map((d) => (
                 <div key={d.label} style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                  <span style={{ fontSize: 11, color: "#5a8ea8", minWidth: 140 }}>{d.label}</span>
+                  <span style={{ fontSize: 11, color: "#5a8ea8", minWidth: 110, flex: "0 0 auto" }}>{d.label}</span>
                   <div style={{ display: "flex", alignItems: "center" }}>
                     <button onClick={() => d.set(Math.max(0, d.val - 1))} style={{
                       width: 28, height: 26, borderRadius: "6px 0 0 6px", border: "1px solid rgba(56,189,248,0.2)",
@@ -628,10 +628,10 @@ export default function TaxCalculator() {
           {/* 国民年金 */}
           <div style={{ marginBottom: 8 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
-              <span style={{ flex: "0 0 auto", minWidth: 100, fontSize: 13, color: "#7da0b8" }}>国民年金</span>
+              <span style={{ flex: "0 0 auto", minWidth: 80, fontSize: 13, color: "#7da0b8" }}>国民年金</span>
               <span style={{ fontSize: 10, color: "#4a7a94" }}>自分＋保険料を払っている家族分（20歳以上が対象）</span>
             </div>
-            <div style={{ display: "flex", alignItems: "center", gap: 8, marginLeft: 108 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 8, paddingLeft: 8, flexWrap: "wrap" }}>
               <div style={{ display: "flex", alignItems: "center" }}>
                 <button onClick={() => setNenkinMembers(Math.max(0, nenkinMembers - 1))} style={{
                   width: 28, height: 26, borderRadius: "6px 0 0 6px", border: "1px solid rgba(56,189,248,0.2)",
@@ -655,10 +655,10 @@ export default function TaxCalculator() {
           {/* 生命保険料控除 */}
           <div style={{ marginBottom: 8 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
-              <span style={{ flex: "0 0 auto", minWidth: 100, fontSize: 13, color: "#7da0b8" }}>生命保険料控除</span>
+              <span style={{ flex: "0 0 auto", minWidth: 80, fontSize: 13, color: "#7da0b8" }}>生命保険料控除</span>
               <span style={{ fontSize: 10, color: "#4a7a94" }}>年間の支払保険料を入力（各上限4万円、合計上限12万円）</span>
             </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 6, marginLeft: 108 }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 6, marginLeft: 0, paddingLeft: 8 }}>
               {[
                 { label: "一般生命保険", val: lifeInsGeneral, set: setLifeInsGeneral, credit: calcLifeInsCredit(lifeInsGeneralNum) },
                 { label: "介護医療保険", val: lifeInsMedical, set: setLifeInsMedical, credit: calcLifeInsCredit(lifeInsMedicalNum) },
@@ -689,7 +689,7 @@ export default function TaxCalculator() {
 
           {/* 地震保険料控除 */}
           <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
-            <span style={{ flex: "0 0 auto", minWidth: 100, fontSize: 13, color: "#7da0b8" }}>地震保険料控除</span>
+            <span style={{ flex: "0 0 auto", minWidth: 80, fontSize: 13, color: "#7da0b8" }}>地震保険料控除</span>
             <div style={{ flex: 1, position: "relative" }}>
               <input type="text" inputMode="numeric" placeholder="0" value={earthquakeIns}
                 onChange={(e) => setEarthquakeIns(e.target.value)}
@@ -711,7 +711,7 @@ export default function TaxCalculator() {
             <div key={item.key}>
               <DeductionRow item={item} onAmountChange={(v) => updateDeduction(i, v)} onRemove={() => removeDeduction(i)} />
               {item.key === "furusato" && furusatoLimit > 0 && (
-                <div style={{ marginTop: -4, marginBottom: 8, marginLeft: 108, fontSize: 11, color: "#9a6a3a",
+                <div style={{ marginTop: -4, marginBottom: 8, marginLeft: 0, paddingLeft: 8, fontSize: 11, color: "#9a6a3a",
                   display: "flex", alignItems: "center", gap: 4 }}>
                   <Target size={11} style={{ flexShrink: 0 }} />
                   <span>自己負担2,000円の目安上限: <span style={{ fontFamily: "'DM Mono', monospace", fontWeight: 600, color: "#fb923c" }}>{fmt(furusatoLimit)}</span></span>
